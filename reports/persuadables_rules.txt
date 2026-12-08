@@ -1,0 +1,19 @@
+|--- womens <= 0.50
+|   |--- channel_Multichannel <= 0.50
+|   |   |--- history <= 57.75
+|   |   |   |--- value: [0.04]
+|   |   |--- history >  57.75
+|   |   |   |--- value: [0.04]
+|   |--- channel_Multichannel >  0.50
+|   |   |--- value: [0.02]
+|--- womens >  0.50
+|   |--- mens <= 0.50
+|   |   |--- newbie <= 0.50
+|   |   |   |--- value: [0.07]
+|   |   |--- newbie >  0.50
+|   |   |   |--- value: [0.06]
+|   |--- mens >  0.50
+|   |   |--- channel_Web <= 0.50
+|   |   |   |--- value: [0.09]
+|   |   |--- channel_Web >  0.50
+|   |   |   |--- value: [0.10]

@@ -1,0 +1,6 @@
+__pycache__/
+logs/
+mlruns/
+*.pyc
+.pytest_cache/
+data/
