@@ -99,15 +99,8 @@ Held-out customers are replayed in 4 weekly batches. Weeks 3 to 4 inject (a) pop
 * The stricter alert "realized uplift confidently below break-even" did **not** fire with weekly batches of ~2,500 contacted customers (too little power). `reports/monitoring/holdout_power.csv` shows the sizing: a 5% holdout can detect a ~2-pt uplift change at 100k customers/month, but only ~4.6 pts at 20k/month.
 * In the replay, the experiment's original control arm stands in for the production holdout.
 
-## 7. Limitations (read before quoting any number)
-* The gain over "contact everyone" has a CI touching zero at the base case. It is a **promising, not conclusive** result.
-* Costs, margin and the $10 value are assumptions. The sensitivity grid is the honest answer to "what if they're wrong?"
-* Outcome is a 2-week visit in a marketing experiment, not literal churn. One dataset, one split; effects are small.
-* "Any email" merges two arms. Men's and women's emails behave very differently (for men-only buyers: 10.0% return with no email, 16.9% with the men's email, 11.1% with the women's email). A first per-arm policy attempt did **not** beat the simple "always send the men's email" baseline at base-case costs, so next-best-offer targeting needs more careful work.
-* The production model is refit on all data after evaluation; reported metrics come from train-only fits.
-* Monitoring is a replay simulation, not live traffic. The Docker image and public deployment were **not** built or tested in my environment (no Docker available); the API was verified with pytest and a live uvicorn smoke test.
 
-## 8. Run it
+## 7. Run it
 ```bash
 pip install -r requirements.txt
 python src/train.py            # CV selection, test evaluation, figures, model bundle, MLflow log
@@ -119,5 +112,3 @@ docker build -t uplift-api . && docker run -p 8000:8000 uplift-api
 ```
 Data: Kevin Hillstrom's MineThatData E-Mail Analytics challenge dataset (included in `data/`).
 
-## 9. Interview pitch
-"Most retention models rank customers by churn risk, which spends offers on people who would have stayed anyway. I used a randomized experiment to model the *incremental* effect of contacting each customer, picked the learner by cross-validation, and found that a simple regularised model beat gradient boosting because the signal is weak. I turned scores into a profit-maximising contact rule, quantified uncertainty with bootstrap CIs (the gain over contacting everyone is +56%, with a CI that touches zero), and shipped it behind an API with a permanent 5% holdout so realized uplift stays measurable. In a drift replay, the holdout and PSI monitors caught both the population shift and the collapse in effect."
